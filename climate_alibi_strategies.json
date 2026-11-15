@@ -1,0 +1,160 @@
+{
+ "name": "strategies",
+ "yacht": "ALIBI OF LONDON",
+ "from": [
+  28.857,
+  -13.817
+ ],
+ "to": [
+  17.005,
+  -61.765
+ ],
+ "depart": "2026-12-06T21:00:00Z",
+ "deadline": "2026-12-07T03:59:00Z",
+ "allowed_days": 0.29,
+ "issued_utc": "2026-12-06T20:47:47Z",
+ "settings": {
+  "table": "measured",
+  "polar_factor": 1.0,
+  "motor_wind_below_kn": 10.0,
+  "max_twa_deg": 150.0,
+  "daylight_gybes": true,
+  "motor_speed_kn": 8.5,
+  "motor_max_h": 209,
+  "burn_lph": 15.0
+ },
+ "strategies": {
+  "A": {
+   "label": "fastest",
+   "via": null,
+   "motor_early": null,
+   "light_penalty": null,
+   "max_twa": null,
+   "motor_below": null,
+   "motor_max_h": null,
+   "results": [],
+   "history": [],
+   "summary": {
+    "years": 0,
+    "router_failures": 0
+   },
+   "history_summary": {
+    "years": 0,
+    "router_failures": 0
+   }
+  },
+  "B": {
+   "label": "classic: south-west to 22N 30W first",
+   "via": [
+    22.0,
+    -30.0
+   ],
+   "motor_early": null,
+   "light_penalty": null,
+   "max_twa": null,
+   "motor_below": null,
+   "motor_max_h": null,
+   "results": [],
+   "history": [],
+   "summary": {
+    "years": 0,
+    "router_failures": 0
+   },
+   "history_summary": {
+    "years": 0,
+    "router_failures": 0
+   }
+  },
+  "C": {
+   "label": "fuel-saving: at most 30 h motoring in the first 72 h",
+   "via": null,
+   "motor_early": [
+    72.0,
+    30.0
+   ],
+   "light_penalty": null,
+   "max_twa": null,
+   "motor_below": null,
+   "motor_max_h": null,
+   "results": [],
+   "history": [],
+   "summary": {
+    "years": 0,
+    "router_failures": 0
+   },
+   "history_summary": {
+    "years": 0,
+    "router_failures": 0
+   }
+  },
+  "D": {
+   "label": "more sailing: motor only below 7 kn of wind",
+   "via": null,
+   "motor_early": null,
+   "light_penalty": null,
+   "max_twa": null,
+   "motor_below": 7.0,
+   "motor_max_h": null,
+   "results": [],
+   "history": [],
+   "summary": {
+    "years": 0,
+    "router_failures": 0
+   },
+   "history_summary": {
+    "years": 0,
+    "router_failures": 0
+   }
+  },
+  "E": {
+   "label": "most wind: maximise the time in 10+ kn of wind (no deeper than 140 deg)",
+   "via": null,
+   "motor_early": null,
+   "light_penalty": [
+    10.0,
+    10.0
+   ],
+   "max_twa": 140.0,
+   "motor_below": null,
+   "motor_max_h": null,
+   "results": [],
+   "history": [],
+   "summary": {
+    "years": 0,
+    "router_failures": 0
+   },
+   "history_summary": {
+    "years": 0,
+    "router_failures": 0
+   }
+  },
+  "F": {
+   "label": "via Cape Verde: round 17.5N 25.5W, north-west of Santo Antao (no deeper than 140 deg)",
+   "via": [
+    17.5,
+    -25.5
+   ],
+   "motor_early": null,
+   "light_penalty": null,
+   "max_twa": 140.0,
+   "motor_below": null,
+   "motor_max_h": null,
+   "results": [],
+   "history": [],
+   "summary": {
+    "years": 0,
+    "router_failures": 0
+   },
+   "history_summary": {
+    "years": 0,
+    "router_failures": 0
+   }
+  }
+ },
+ "status": "forecast unavailable (weather quota or API error)",
+ "enso_now": {
+  "season": "ASO 2026",
+  "oni": 2.46,
+  "sigma": 1.0
+ }
+}
