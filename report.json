@@ -1,0 +1,245 @@
+{
+  "generated_utc": "2027-01-02T12:06:08Z",
+  "models": [
+    "ecmwf",
+    "aifs",
+    "gfs",
+    "icon"
+  ],
+  "yachts": [
+    {
+      "yacht": "ALIBI OF LONDON",
+      "mmsi": "235099768",
+      "destination": "rubicon",
+      "fix": {
+        "time_utc": "2026-12-14T14:20:26Z",
+        "lat": 16.158863,
+        "lon": -61.778593,
+        "sog_kn": 0.0,
+        "cog_deg": null,
+        "source": "aisstream",
+        "age_h": 453.8
+      },
+      "to_go_nm": 2747.6,
+      "status": "fix_too_old",
+      "polar": {
+        "fixes": 83,
+        "approach_fixes_skipped": 8,
+        "median_pct": 88,
+        "p25_pct": 79,
+        "p75_pct": 98,
+        "configured_factor_pct": 85,
+        "table": "oyster885_std"
+      },
+      "port_calls": [
+        {
+          "port": "GIBRALTAR WEST ANCH, GI",
+          "arrival_utc": "2026-11-13T07:33:00Z",
+          "departure_utc": "2026-11-13T08:07:00Z"
+        },
+        {
+          "port": "GIBRALTAR WEST ANCH, GL",
+          "arrival_utc": "2026-11-13T07:33:00Z",
+          "departure_utc": "2026-11-13T08:07:00Z"
+        },
+        {
+          "port": "ALCAIDESA, ES",
+          "arrival_utc": "2026-11-10T17:07:00Z",
+          "departure_utc": "2026-11-13T07:33:00Z"
+        }
+      ],
+      "progress": {
+        "fixes": 0
+      },
+      "arrived_utc": "2026-11-17T09:24:40.446Z"
+    },
+    {
+      "yacht": "SORCERESS",
+      "mmsi": "538071210",
+      "destination": "las-palmas",
+      "fix": {
+        "time_utc": "2026-12-07T09:48:00Z",
+        "lat": 14.07739,
+        "lon": -60.949574,
+        "sog_kn": 0.1,
+        "cog_deg": 0.0,
+        "source": "ocr:marinetraffic",
+        "age_h": 626.3
+      },
+      "to_go_nm": 2668.6,
+      "status": "recording only",
+      "polar": {
+        "fixes": 136,
+        "approach_fixes_skipped": 28,
+        "median_pct": 89,
+        "p25_pct": 84,
+        "p75_pct": 96,
+        "configured_factor_pct": 85,
+        "table": "sw96_sorceress"
+      },
+      "port_calls": [
+        {
+          "port": "GIBRALTAR, GI",
+          "arrival_utc": "2026-11-10T18:04:00Z",
+          "departure_utc": "2026-11-13T16:48:00Z"
+        },
+        {
+          "port": "GIBRALTAR, GI",
+          "arrival_utc": "2026-11-09T07:55:00Z",
+          "departure_utc": "2026-11-10T11:52:00Z"
+        }
+      ],
+      "progress": {
+        "fixes": 0
+      },
+      "arrived_utc": null
+    },
+    {
+      "yacht": "DAKOTA",
+      "mmsi": "339433000",
+      "destination": "tenerife",
+      "fix": {
+        "time_utc": "2026-12-22T18:44:17Z",
+        "lat": 18.039545,
+        "lon": -63.089933,
+        "sog_kn": 0.0,
+        "cog_deg": 353.9,
+        "source": "aisstream",
+        "age_h": 257.4
+      },
+      "to_go_nm": 2641.8,
+      "status": "recording only",
+      "polar": null,
+      "port_calls": [],
+      "progress": {
+        "fixes": 0
+      },
+      "arrived_utc": null
+    }
+  ],
+  "screenshots_review": [],
+  "model_skill": {
+    "day1": {
+      "aifs": {
+        "checks": 35,
+        "rmse_kn": 1.96,
+        "speed_bias_kn": 1.15
+      },
+      "ecmwf": {
+        "checks": 35,
+        "rmse_kn": 1.55,
+        "speed_bias_kn": 0.08
+      },
+      "gfs": {
+        "checks": 35,
+        "rmse_kn": 2.13,
+        "speed_bias_kn": 1.4
+      },
+      "icon": {
+        "checks": 35,
+        "rmse_kn": 2.13,
+        "speed_bias_kn": -1.62
+      }
+    },
+    "day2": {
+      "aifs": {
+        "checks": 35,
+        "rmse_kn": 1.94,
+        "speed_bias_kn": 1.19
+      },
+      "ecmwf": {
+        "checks": 35,
+        "rmse_kn": 1.94,
+        "speed_bias_kn": -0.06
+      },
+      "gfs": {
+        "checks": 35,
+        "rmse_kn": 2.13,
+        "speed_bias_kn": 1.31
+      },
+      "icon": {
+        "checks": 35,
+        "rmse_kn": 2.36,
+        "speed_bias_kn": -1.74
+      }
+    },
+    "day3": {
+      "aifs": {
+        "checks": 35,
+        "rmse_kn": 2.15,
+        "speed_bias_kn": 1.26
+      },
+      "ecmwf": {
+        "checks": 35,
+        "rmse_kn": 1.98,
+        "speed_bias_kn": 0.24
+      },
+      "gfs": {
+        "checks": 35,
+        "rmse_kn": 2.4,
+        "speed_bias_kn": 1.62
+      },
+      "icon": {
+        "checks": 35,
+        "rmse_kn": 2.56,
+        "speed_bias_kn": -1.92
+      }
+    },
+    "day5": {
+      "aifs": {
+        "checks": 35,
+        "rmse_kn": 2.57,
+        "speed_bias_kn": 0.98
+      },
+      "ecmwf": {
+        "checks": 35,
+        "rmse_kn": 2.0,
+        "speed_bias_kn": -0.18
+      },
+      "gfs": {
+        "checks": 35,
+        "rmse_kn": 2.29,
+        "speed_bias_kn": 0.61
+      },
+      "icon": {
+        "checks": 35,
+        "rmse_kn": 2.23,
+        "speed_bias_kn": -1.52
+      }
+    },
+    "day7": {
+      "aifs": {
+        "checks": 35,
+        "rmse_kn": 2.46,
+        "speed_bias_kn": 0.73
+      },
+      "ecmwf": {
+        "checks": 35,
+        "rmse_kn": 2.45,
+        "speed_bias_kn": -0.12
+      },
+      "gfs": {
+        "checks": 35,
+        "rmse_kn": 2.61,
+        "speed_bias_kn": 0.32
+      }
+    }
+  },
+  "services": {
+    "yb": 62.1,
+    "screenshots": 10.8,
+    "enricher": 0.3,
+    "collector": 0.0
+  },
+  "collector": {
+    "connects_24h": 0,
+    "disconnects_24h": 283,
+    "provider_errors_24h": 0
+  },
+  "weather": {
+    "backlog_reports": 0,
+    "match_rate_7d": null,
+    "api_calls_today": {},
+    "paused": {}
+  }
+}
