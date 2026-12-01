@@ -79,3 +79,39 @@ def test_parse_absolute_received_time():
         datetime(2026, 11, 14, 0, 53, tzinfo=timezone.utc)
     assert parse_received_abs("Received: 2026-11-14 00:53 UTC (AIS s") is not None
     assert parse_received_abs("Position received: 9 minutes ago") is None
+
+
+def test_screenshots_off_skips_that_yacht(conn, cfg, tmp_path, monkeypatch):
+    from yachtspeed import ocr, screenshots
+    from yachtspeed.config import Yacht
+
+    cfg.screenshots_url = "https://example.invalid/folder?dl=0"
+    cfg.fleet.append(Yacht(name="DAKOTA", mmsi="339433000", screenshots=False))
+    rd = tmp_path / "review"
+    rd.mkdir()
+    (rd / "2026-11-30 1200 Dakota.jpg").write_bytes(b"x")  # review copy left from before
+    conn.execute("INSERT INTO ocr_files(file, processed_utc, status, yacht) VALUES (?,?,?,?)",
+                 ("2026-11-30 1200 Dakota.png", "2099-01-01T00:00:00Z", "review", None))
+    names = ["2026-12-01 1200 Dakota.png", "2026-12-01 1200 Testboat.png"]
+
+    def fake_download(url, dest):
+        out = []
+        for n in names:
+            (dest / n).write_bytes(b"x")
+            out.append(dest / n)
+        return out
+
+    seen = []
+
+    def fake_read(path, fleet):
+        seen.append((path.rsplit("/", 1)[-1], list(fleet)))
+        return OcrFix(path, "review", "TESTBOAT", None, None, None, None, None, ["x"])
+
+    monkeypatch.setattr(screenshots, "download", fake_download)
+    monkeypatch.setattr(ocr, "available", lambda: True)
+    monkeypatch.setattr(ocr, "read_screenshot", fake_read)
+    r = screenshots.run(conn, cfg, review_dir=rd)
+    assert r["skipped"] == 1 and r["new"] == 1
+    assert seen == [("2026-12-01 1200 Testboat.png", ["TESTBOAT"])]  # Dakota never read, not a candidate name
+    assert [x["file"] for x in screenshots.review_list(conn)] == ["2026-12-01 1200 Testboat.png"]
+    assert not (rd / "2026-11-30 1200 Dakota.jpg").exists()

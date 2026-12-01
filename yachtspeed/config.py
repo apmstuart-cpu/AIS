@@ -32,6 +32,7 @@ class Yacht:
     motor_wind_below_kn: float | None = None  # routing: motor (or motor-sail) when true wind is below this
     destination: str = ""  # named destination for reports, e.g. "rubicon" (see speedtable.DESTINATIONS)
     forecast: bool = True  # false = recording only: the report shows fixes but no ETAs or routing
+    screenshots: bool = True  # false = the Dropbox screenshot job skips this yacht's files
 
 
 @dataclass

@@ -141,6 +141,15 @@ def port_calls(conn, mmsi, limit=3) -> list:
         "ORDER BY coalesce(departure_utc, arrival_utc) DESC LIMIT ?", (mmsi, limit))]
 
 
+def _skipped_yacht(fname: str, all_names: list, skip: set):
+    """The yacht named in a screenshot's file name, if it is one whose screenshots are switched off."""
+    from .ocr import FNAME_RE, _match_yacht
+
+    m = FNAME_RE.search(fname)
+    y = _match_yacht(m.group(4), all_names) if m else None
+    return y if y in skip else None
+
+
 def run(conn, cfg, review_dir: Path = REVIEW_DIR) -> dict:
     from .collector import Store
     from .ocr import available, read_screenshot
@@ -149,12 +158,18 @@ def run(conn, cfg, review_dir: Path = REVIEW_DIR) -> dict:
         return {"status": "not_configured"}
     if not available():
         return {"status": "tesseract_missing"}
-    names = {y.name: y.mmsi for y in cfg.fleet if y.mmsi}
+    names = {y.name: y.mmsi for y in cfg.fleet if y.mmsi and y.screenshots}
+    skip = {y.name for y in cfg.fleet if not y.screenshots}
+    all_names = [y.name for y in cfg.fleet]
+    if skip:  # earlier unread files of a switched-off yacht leave the review list
+        for r in conn.execute("SELECT file, yacht FROM ocr_files WHERE status NOT IN ('ok', 'skipped')").fetchall():
+            if r[1] in skip or _skipped_yacht(r[0], all_names, skip):
+                conn.execute("UPDATE ocr_files SET status='skipped' WHERE file=?", (r[0],))
     stale = purge_stale(conn)  # before the review list, so a removed fix's screenshot is published
     done = {r[0] for r in conn.execute("SELECT file FROM ocr_files")}
     manual = manual_files()
-    pending = {r[0] for r in conn.execute("SELECT file FROM ocr_files WHERE status != 'ok'")} - manual
-    stats = {"files": 0, "new": 0, "stored": 0, "duplicates": 0, "review": 0,
+    pending = {r[0] for r in conn.execute("SELECT file FROM ocr_files WHERE status NOT IN ('ok', 'skipped')")} - manual
+    stats = {"files": 0, "new": 0, "stored": 0, "duplicates": 0, "review": 0, "skipped": 0,
              "stale_removed": len(stale)}
     tmp = Path(tempfile.mkdtemp(prefix="yachtspeed-ocr-"))
     try:
@@ -162,6 +177,14 @@ def run(conn, cfg, review_dir: Path = REVIEW_DIR) -> dict:
         stats["files"] = len(files)
         store = Store(conn, cfg)
         for p in sorted(files):
+            off = _skipped_yacht(p.name, all_names, skip)
+            if off:
+                stats["skipped"] += 1
+                pending.discard(p.name)
+                if p.name not in done:
+                    conn.execute("INSERT OR REPLACE INTO ocr_files(file, processed_utc, status, yacht, notes) "
+                                 "VALUES (?,?,?,?,?)", (p.name, iso(utcnow()), "skipped", off, "screenshots off"))
+                continue
             if p.name in pending and not (review_dir / (p.stem + ".jpg")).exists():
                 try:
                     _review_copy(p, review_dir)
@@ -225,5 +248,6 @@ def review_list(conn, hours=48) -> list[dict]:
     since = iso(utcnow() - timedelta(hours=hours))
     manual = manual_files()
     return [dict(r) for r in conn.execute(
-        "SELECT file, status, yacht, notes FROM ocr_files WHERE status != 'ok' AND processed_utc >= ? ORDER BY file",
+        "SELECT file, status, yacht, notes FROM ocr_files WHERE status NOT IN ('ok', 'skipped') AND processed_utc >= ? "
+        "ORDER BY file",
         (since,)) if r["file"] not in manual]

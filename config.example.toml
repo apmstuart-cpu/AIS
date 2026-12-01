@@ -80,4 +80,5 @@ motor_below_kn = 10.0   # usually motor-sails on deliveries; passages motor belo
 motor_speed_kn = 10.5
 destination = "tenerife"
 forecast = false   # recording only
+screenshots = false   # the Dropbox screenshot job ignores her files
 notes = "IMO 1008982. Jamaica flag. Nov 2026: Puerto Banus -> Santa Cruz de Tenerife."
